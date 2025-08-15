@@ -77,15 +77,16 @@
 
 .first-search,
 .select-weather-details {
-  margin: auto;
-  padding: 2.5rem 2rem;
+  margin: 2rem auto;
+  padding: 2rem 1.5rem;
   background: rgba(211, 200, 255, 0.85);
   border-radius: 1.2rem;
   text-align: center;
   box-shadow: 0 20px 15px rgba(149, 117, 205, 0.1);
   color: #4b2e83;
-  width: 50%;
-  height: 40%;
+  width: 90%;
+  max-width: 500px;
+  min-height: 250px;
 }
 
 .first-search h2,
@@ -95,7 +96,6 @@
   font-weight: 700;
   letter-spacing: 0.5px;
   text-align: center;
-  margin-top: 17%;
 }
 
 .loading-spinner {

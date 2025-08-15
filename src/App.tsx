@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Weather from "./components/Weather.tsx";
 import Sidebar from "./components/Sidebar.tsx";

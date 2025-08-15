@@ -1,4 +1,3 @@
-import React from "react";
 import "./Weather.css";
 import type { CityWeather } from "../App";
 
@@ -19,7 +18,6 @@ const Weather: React.FC<WeatherProps> = ({
   savedCities,
   loading,
 }) => {
-  const showFirstCityPrompt = !selectedCity && savedCities.length === 0;
   return (
     <div className="weather">
       {loading ? (
