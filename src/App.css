@@ -1,0 +1,37 @@
+.app {
+  display: flex;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebarContainer {
+  width: 35%;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.weatherCard {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* WebKit browsers */
+.sidebarContainer::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sidebarContainer::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #b39ddb 0%, #9575cd 100%);
+  border-radius: 8px;
+  border: 2px solid #ede7f6;
+}
+
+.sidebarContainer::-webkit-scrollbar-track {
+  background: #ede7f6;
+  border-radius: 8px;
+}
+
+.h3 {
+  margin: 0 !important;
+}
