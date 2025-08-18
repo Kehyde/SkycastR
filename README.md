@@ -1,69 +1,114 @@
-# React + TypeScript + Vite
+# 🌤️ SkycastR
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SkycastR is a modern, responsive weather application built with **React + Vite + TypeScript**.  
+It allows users to search for city weather, save multiple cities for quick access, and view detailed current conditions in a clean, user-friendly interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- 🔍 **City Search** – Search weather for any city worldwide  
+- 💾 **Saved Cities** – Add/remove cities and persist them in localStorage  
+- 🌡 **Current Weather** – Temperature, feels like, precipitation, UV index, and description  
+- 🗂 **Responsive Sidebar** – Quickly switch between saved cities  
+- ⚡ **LocalStorage Persistence** – Your saved cities stay across sessions  
+- ⏳ **Loading State** – Smooth spinner while fetching data  
+- 🗑 **Delete Confirmation Modal** – Prevents accidental deletions  
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack & External Libraries
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- **Frontend Framework:** React (with Hooks)  
+- **Build Tool:** Vite  
+- **Language:** TypeScript  
+- **Styling:** Custom CSS (including responsive design)  
+- **API:** [WeatherAPI](https://www.weatherapi.com/)  
+- **Hosting:** Netlify  
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**NPM Packages Used:**  
+- `react` & `react-dom` – Core React libraries  
+- `vite` – Fast build and development tool  
+- `typescript` – Static typing support  
+
+---
+
+## Installation & Setup
+
+Clone the repo and install dependencies:
+
+```bash
+git clone https://github.com/Kehyde/SkycastR.git
+cd SkycastR
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Run locally:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## Environment Variables
+
+You’ll need a WeatherAPI key. Create a `.env` file in the project root:
+
+```env
+VITE_API_KEY=your_weatherapi_key_here
+```
+
+---
+
+## Project Structure
+
+```
+src/
+  ├── components/
+  │   ├── Weather.tsx       # Weather display + input bar
+  │   ├── Sidebar.tsx       # Sidebar with saved cities
+  │   ├── Modal.tsx         # Delete confirmation modal
+  │   ├── Modal.css
+  │
+  ├── App.tsx               # Main app wrapper
+  ├── App.css
+  └── main.tsx              # React entry
+```
+
+**Code Organization:**  
+- `App.tsx` is the main entry for rendering the application.  
+- `Weather.tsx` handles city search and displaying weather details.  
+- `Sidebar.tsx` lists saved cities and allows switching between them.  
+- `Modal.tsx` ensures user confirmation before deleting a city.  
+- Global and component-specific styles are stored in CSS files.  
+- Data persistence is managed via **localStorage**.  
+
+---
+
+## Roadmap / Possible Improvements
+
+- [ ] Add hourly & 5-day forecast  
+- [ ] Geolocation: show user’s current city by default  
+- [ ] Weather icons (animated) for better visualization  
+- [ ] Drag & drop reordering of saved cities  
+- [ ] Settings page (unit toggle: °C / °F)  
+
+---
+
+## Author
+
+Built by **Ken Hyde** 🚀  
+Feedback & contributions welcome!
